@@ -541,12 +541,17 @@ tab, in exports with privacy, and for other modules. It keeps working if this mo
   dead; then to the members. The form asks not to enter the full name of a living person who is not in the tree.
 - For a match in the form of Gramps the restriction is written below `ASSO`. Neither GEDCOM 5.5.1 nor GEDCOM 7.0
   defines `RESN` there, but webtrees 2.2 applies it and keeps it when the entry is edited.
-- **A restriction does not survive the move to Gramps.** Gramps and Gramps Web drop `RESN` on a GEDCOM import,
-  below `ASSO` as at any other place; `RESN` at an individual does not make it private either (checked with Gramps
-  Web API 3.26.0). After moving a tree with DNA entries to Gramps or Gramps Web, mark them private there. Or
-  export from webtrees with "Apply privacy settings" set to Member or Visitor (control panel > Manage family
-  trees > Export): then restricted entries are not in the file at all. The same holds for any other program
-  that may not keep `RESN`.
+- **Moving to Gramps through GEDCOM 5.5.1 loses the restriction.** Gramps and Gramps Web drop `RESN` when
+  importing a GEDCOM 5.5.1 file, below `ASSO` as at any other place (checked with Gramps Web API 3.26.0). Two ways
+  out:
+  - Export as GEDCOM 7 with the module [ExtendedImportExport](https://github.com/Jefferson49/ExtendedImportExport)
+    (filter `GEDCOM_7_GedcomFilter`). Restricted individuals, events and facts then become private in Gramps Web,
+    and matches in the form of Gramps arrive as matches. Only these matches lose their restriction, because GEDCOM 7
+    has no `RESN` below `ASSO` (checked with ExtendedImportExport 4.3.2 and Gramps Web API 3.26.0 with the GEDCOM 7
+    import gramps-gedcom7 0.6.0).
+  - Export with "Apply privacy settings" set to Member or Visitor (control panel > Manage family trees > Export):
+    then restricted entries are not in the file at all. The same holds for any other program that may not keep
+    `RESN`.
 
 The module tells the privacy policy of [hh_legal_notice](https://github.com/hartenthaler/hh_legal_notice) which
 external service it contacts (GitHub, for the YFull trees, only when an administrator fetches them) and how it

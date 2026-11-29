@@ -561,13 +561,17 @@ Tatsachen, im Export mit Datenschutz und für andere Module. Er wirkt weiter, we
   Baums nicht den vollen Namen einzutragen.
 - Bei einem Treffer in der Schreibweise von Gramps wird die Beschränkung unter `ASSO` geschrieben. Weder GEDCOM
   5.5.1 noch GEDCOM 7.0 sehen `RESN` dort vor, webtrees 2.2 wendet sie aber an und erhält sie beim Bearbeiten.
-- **Die Beschränkung übersteht den Wechsel zu Gramps nicht.** Gramps und Gramps Web verwerfen `RESN` beim
-  GEDCOM-Import, unter `ASSO` wie an jeder anderen Stelle; auch `RESN` an einer Person macht sie dort nicht privat
-  (geprüft mit Gramps Web API 3.26.0). Nach dem Umzug eines Baums mit DNA-Einträgen zu Gramps oder Gramps Web
-  sind diese dort von Hand als privat zu kennzeichnen. Oder aus webtrees mit „Datenschutzeinstellungen verwenden“
-  auf Mitglied oder Besucher exportieren (Verwaltung > Stammbäume verwalten > Export): Dann stehen
-  beschränkte Einträge gar nicht erst in der Datei. Das gilt ebenso für jedes andere Programm, das `RESN`
-  vielleicht nicht übernimmt.
+- **Beim Wechsel zu Gramps über GEDCOM 5.5.1 geht die Beschränkung verloren.** Gramps und Gramps Web verwerfen
+  `RESN` beim Import einer GEDCOM-5.5.1-Datei, unter `ASSO` wie an jeder anderen Stelle (geprüft mit Gramps Web
+  API 3.26.0). Zwei Auswege:
+  - Als GEDCOM 7 exportieren, mit dem Modul [ExtendedImportExport](https://github.com/Jefferson49/ExtendedImportExport)
+    (Filter `GEDCOM_7_GedcomFilter`). Dann werden beschränkte Personen, Ereignisse und Fakten in Gramps Web privat,
+    und Treffer in der Gramps-Form kommen als Treffer an. Nur bei diesen Treffern geht die Beschränkung verloren,
+    weil GEDCOM 7 unter `ASSO` kein `RESN` vorsieht (geprüft mit ExtendedImportExport 4.3.2 und Gramps Web API
+    3.26.0 mit dem GEDCOM-7-Import gramps-gedcom7 0.6.0).
+  - Mit „Datenschutzeinstellungen verwenden“ auf Mitglied oder Besucher exportieren (Verwaltung > Stammbäume
+    verwalten > Export): Dann stehen beschränkte Einträge gar nicht erst in der Datei. Das gilt ebenso für jedes
+    andere Programm, das `RESN` vielleicht nicht übernimmt.
 
 Ist [hh_legal_notice](https://github.com/hartenthaler/hh_legal_notice) installiert, meldet das Modul dessen
 Datenschutzerklärung, welchen externen Dienst es anspricht (GitHub für die YFull-Bäume, nur wenn ein Administrator
